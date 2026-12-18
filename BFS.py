@@ -41,5 +41,13 @@ def bfs(graph, start, goal):
     return None
 
 
-if __name__ == "__main__":
-    print("BFS:", bfs(graph, "A", "G"))
+if __name__ == "__main__": 
+    # Will run only if the code is directly called
+    start_node = input("Enter the start node (A-G): ").strip().upper()
+    goal_node = input("Enter the goal node (A-G): ").strip().upper()
+
+    if start_node in graph and goal_node in graph:
+        result = bfs(graph, start_node, goal_node)
+        print("BFS Path:", result)
+    else:
+        print("Error: One or both nodes are not in the graph.")
