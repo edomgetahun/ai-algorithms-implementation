@@ -35,7 +35,11 @@ class WumpusWorld:
        
         adj = self.adjacent(self.agent_pos)
         stench = "Stench" if (self.wumpus in adj or self.agent_pos == self.wumpus) else None
-        breeze = "Breeze" if any(p in adj for p in self.pits) else None
+        breeze = None
+        for p in self.pits:
+            if p in adj:
+                breeze = "Breeze"
+            break
         glitter = "Glitter" if (not self.gold_grabbed and self.agent_pos == self.gold) else None
         return [
             stench,
@@ -112,11 +116,11 @@ class WumpusKnowledgeBase:
 
     def adjacent(self, pos):
         x, y = pos
-        return [
-            (x + dx, y + dy)
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
-            if 1 <= x + dx <= self.size and 1 <= y + dy <= self.size
-        ]
+        neighbors = []
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if 1 <= x + dx <= self.size and 1 <= y + dy <= self.size:
+                neighbors.append((x + dx, y + dy))
+        return neighbors
 
     def tell(self, pos, percept):
         
