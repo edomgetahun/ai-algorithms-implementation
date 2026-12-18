@@ -6,10 +6,11 @@ graph = {
     "E": [("G", 1)],
     "F": [("G", 2)],
     "G": [],
-}
+} # The graph
 
 def dfs(graph, start, goal):
-    stack = [[start]]                 
+    stack = [[start]] 
+    # Stack using a list                
     visited = set()
 
     while stack:
@@ -24,10 +25,26 @@ def dfs(graph, start, goal):
         visited.add(node)
 
         for neighbor, _ in reversed(graph[node]):
+            # If a left node then pop and don't add back the 
+            # visited path
+
+            # If a node was visited it won't be added as well
+
+            # Stack based so we are adding the first node
+            # last to ensure LIFO
             if neighbor not in visited:
                 stack.append(path + [neighbor])
+                print(path,node)
+                print("Stack is now:", stack)
     return None
 
+if __name__ == "__main__": 
+    # Will run only if the code is directly called
+    start_node = input("Enter the start node (A-G): ").strip().upper()
+    goal_node = input("Enter the goal node (A-G): ").strip().upper()
 
-if __name__ == "__main__":
-    print("DFS:", dfs(graph, "A", "G"))
+    if start_node in graph and goal_node in graph:
+        result = dfs(graph, start_node, goal_node)
+        print("DFS Path:", result)
+    else:
+        print("Error: One or both nodes are not in the graph.")
