@@ -25,11 +25,11 @@ class WumpusWorld:
 
     def adjacent(self, pos):
         x, y = pos
-        return [
-            (x + dx, y + dy)
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
-            if 1 <= x + dx <= self.size and 1 <= y + dy <= self.size
-        ]
+        neighbors = []
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if 1 <= x + dx <= self.size and 1 <= y + dy <= self.size:
+                neighbors.append((x + dx, y + dy))
+        return neighbors
 
     def get_percept(self, bump=False, scream=False):
        
