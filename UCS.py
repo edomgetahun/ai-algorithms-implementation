@@ -29,6 +29,7 @@ def ucs(graph, start, goal):
             if neighbor not in visited:
                 heapq.heappush(heap, (cost + step_cost, path + [neighbor]))
                 print(path,node,cost)
+                print("Heap: ", heap)
     return None, -1
 
 if __name__ == "__main__": 
