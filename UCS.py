@@ -28,9 +28,18 @@ def ucs(graph, start, goal):
         for neighbor, step_cost in graph[node]:
             if neighbor not in visited:
                 heapq.heappush(heap, (cost + step_cost, path + [neighbor]))
-    return None
+                print(path,node,cost)
+                print("Heap: ", heap)
+    return None, -1
 
+if __name__ == "__main__": 
+    # Will run only if the code is directly called
+    start_node = input("Enter the start node (A-G): ").strip().upper()
+    goal_node = input("Enter the goal node (A-G): ").strip().upper()
 
-if __name__ == "__main__":
-    path, cost = ucs(graph, "A", "G")
-    print("UCS:", path, "| cost =", cost)
+    if start_node in graph and goal_node in graph:
+        result,cost = ucs(graph, start_node, goal_node)
+        print("UCS Path:", result, "| cost =", cost)
+    else:
+        print("Error: One or both nodes are not in the graph.")
+

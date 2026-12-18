@@ -24,6 +24,8 @@ def bds(graph, start, goal):
             if neighbor not in forward_visited:
                 forward_visited[neighbor] = forward_visited[f_node] + [neighbor]
                 forward_queue.append(neighbor)
+                print(f_node,neighbor)
+                print("Forward queue: ", forward_queue)
                 if neighbor in backward_visited:
                     path = forward_visited[neighbor] + backward_visited[neighbor][:-1][::-1]
                     return path, neighbor
@@ -34,6 +36,8 @@ def bds(graph, start, goal):
             if neighbor not in backward_visited:
                 backward_visited[neighbor] = backward_visited[b_node] + [neighbor]
                 backward_queue.append(neighbor)
+                print(b_node,neighbor)
+                print("Back queue: ", backward_queue)
                 if neighbor in forward_visited:
                     path = forward_visited[neighbor] + backward_visited[neighbor][:-1][::-1]
                     return path, neighbor
@@ -62,9 +66,17 @@ graph = {
 }
 
 if __name__ == "__main__":
-    result = bds(graph, 1, 16)
-    if result:
-        path, meeting_node = result
-        print("BDS:", path, "| met at node =", meeting_node)
+    start_node = int(input("Enter the start node (1-16): "))
+    goal_node = int(input("Enter the goal node (1-16): "))
+    
+    if start_node in graph and goal_node in graph:
+        result = bds(graph, start_node, goal_node)
+        if result:
+            path, meeting_node = result
+            print("BDS:", path, "| met at node =", meeting_node)
+        else:
+            print("BDS: No path found")
     else:
-        print("BDS: No path found")
+        print("Error: One or both nodes are not in the graph")
+
+
