@@ -8,7 +8,7 @@ graph = {
     "G": [],
 } # The graph
 
-def dfs(graph, start, goal, limit):
+def dls(graph, start, goal, limit):
     stack = [[start]] 
     # Stack using a list                
     visited = set()
@@ -48,8 +48,8 @@ if __name__ == "__main__":
     limit = int(input("Enter the depth limit: "))
 
     if start_node in graph and goal_node in graph:
-        result = dfs(graph, start_node, goal_node,limit)
-        print("DFS Path:", result)
+        result = dls(graph, start_node, goal_node,limit)
+        print("DLS Path:", result)
     else:
         print("Error: One or both nodes are not in the graph.")
 
